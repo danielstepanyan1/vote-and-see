@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="hy">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Real-Time Polling App</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <main class="page">
+    <header class="header">
+      <div class="eyebrow">LIVE • POLLING</div>
+      <h1>📊 Real-Time Polling</h1>
+      <p>Ստեղծիր հարցում, քվեարկիր և տես արդյունքները իրական ժամանակում։</p>
+      <div id="connectionStatus" class="status">Միացում...</div>
+    </header>
+
+    <section class="name-card">
+      <label for="usernameInput">Քո անունը</label>
+      <input id="usernameInput" type="text" maxlength="32" placeholder="Գրիր անունդ">
+    </section>
+
+    <div class="layout">
+      <section class="panel">
+        <h2>Ստեղծել նոր հարցում</h2>
+        <form id="createPollForm">
+          <label for="pollQuestion">Հարցը</label>
+          <input id="pollQuestion" type="text" maxlength="180" placeholder="Օրինակ՝ Ո՞ր լեզուն ես նախընտրում" required>
+          <label>Պատասխանների տարբերակներ</label>
+          <div id="optionsContainer" class="options">
+            <input type="text" name="option" maxlength="80" placeholder="Տարբերակ 1" required>
+            <input type="text" name="option" maxlength="80" placeholder="Տարբերակ 2" required>
+          </div>
+          <div class="actions">
+            <button type="button" class="button secondary" id="addOption">＋ Ավելացնել տարբերակ</button>
+            <button type="submit" class="button primary">Ստեղծել հարցում</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel" id="pollPanel">
+        <h2>Քվեարկություն</h2>
+        <div id="emptyState" class="empty">Դեռ հարցում չկա։ Ստեղծիր առաջին հարցումը։</div>
+        <div id="pollArea" hidden>
+          <h3 id="pollQuestionDisplay"></h3>
+          <form id="voteForm">
+            <div id="pollOptions" class="vote-options"></div>
+            <button type="submit" class="button primary">🗳️ Քվեարկել</button>
+          </form>
+        </div>
+      </section>
+
+      <section class="panel chart-panel">
+        <h2>Արդյունքներ</h2>
+        <canvas id="pollChart"></canvas>
+        <div id="totalVotes" class="total">Ընդհանուր քվեներ՝ 0</div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-heading">
+          <h2>Մասնակիցներ</h2>
+          <button type="button" class="button secondary small" id="toggleUserVotes">Ցույց տալ</button>
+        </div>
+        <div id="userVotes" class="user-votes" hidden>Դեռ քվեարկողներ չկան։</div>
+        <button type="button" class="button danger" id="clearVotesBtn">Մաքրել քվեները</button>
+      </section>
+    </div>
+
+    <footer>Բոլոր միացած օգտատերերը տեսնում են նույն հարցումն ու թարմացվող արդյունքները։</footer>
+  </main>
+  <script type="module" src="script.js"></script>
+</body>
+</html>

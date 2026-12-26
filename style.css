@@ -1,0 +1,118 @@
+* { box-sizing: border-box; }
+:root { font-family: Inter, "Segoe UI", Arial, sans-serif; color: #edf3ff; background: #0b1020; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 15% 5%, #233d79 0, transparent 35%),
+    radial-gradient(circle at 90% 20%, #38266f 0, transparent 32%),
+    #0b1020;
+}
+.page { width: min(1100px, calc(100% - 32px)); margin: 0 auto; padding: 42px 0; }
+.header { text-align: center; margin-bottom: 26px; }
+.eyebrow { font-size: 12px; letter-spacing: 3px; color: #83a8ff; font-weight: 800; }
+h1 { font-size: clamp(30px, 5vw, 46px); margin: 10px 0; }
+.header p { color: #aab8d4; margin: 0 0 14px; }
+.status { display: inline-flex; padding: 7px 12px; border-radius: 99px; background: #26324b; color: #ffda8a; font-size: 12px; }
+.status.online { background: #123d35; color: #7df0c2; }
+
+.name-card, .panel {
+  background: rgba(20, 29, 52, 0.88);
+  border: 1px solid rgba(153, 177, 226, 0.16);
+  border-radius: 18px;
+  padding: 22px;
+  box-shadow: 0 18px 45px #0003;
+  backdrop-filter: blur(12px);
+}
+.name-card { display: flex; align-items: center; gap: 14px; justify-content: center; margin-bottom: 20px; }
+.name-card label { font-weight: 700; }
+input[type=text] {
+  width: 100%;
+  padding: 13px 14px;
+  border-radius: 10px;
+  border: 1px solid #354564;
+  background: #0d162a;
+  color: #fff;
+  font-size: 15px;
+  outline: none;
+}
+input[type=text]:focus { border-color: #7c9cff; box-shadow: 0 0 0 3px #6488ff22; }
+.name-card input { max-width: 280px; }
+
+.layout { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.panel h2 { font-size: 19px; margin: 0 0 18px; }
+form > label { display: block; color: #aab8d4; font-size: 13px; margin: 14px 0 7px; }
+.options { display: grid; gap: 9px; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+
+.button {
+  position: relative;
+  display: inline-block;
+  padding: 12px 18px;
+  border: 1px solid #354564;
+  border-radius: 10px;
+  background: transparent;
+  color: #edf3ff;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: 0.35s;
+}
+.button:hover {
+  background: #03e9f4;
+  color: #050801;
+  box-shadow: 0 0 5px #03e9f4, 0 0 25px #03e9f4, 0 0 50px #03e9f4;
+  transform: translateY(-2px);
+}
+.button:active { transform: scale(0.96); }
+.button:disabled { opacity: 0.55; cursor: not-allowed; transform: none; box-shadow: none; }
+
+.primary { border-color: #03e9f4; color: #03e9f4; }
+.secondary { border-color: #a855f7; color: #c084fc; }
+.secondary:hover {
+  background: #a855f7;
+  color: #fff;
+  box-shadow: 0 0 5px #a855f7, 0 0 25px #a855f7, 0 0 50px #a855f7;
+}
+.danger { border-color: #ff1744; color: #ff1744; margin-top: 14px; }
+.danger:hover {
+  background: #ff1744;
+  color: #fff;
+  box-shadow: 0 0 5px #ff1744, 0 0 25px #ff1744, 0 0 50px #ff1744;
+}
+.small { padding: 8px 12px; font-size: 12px; letter-spacing: 1px; }
+
+.vote-options { display: grid; gap: 9px; margin: 15px 0; }
+.vote-options label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid #354564;
+  border-radius: 10px;
+  background: #101b31;
+  cursor: pointer;
+}
+.vote-options label:hover { border-color: #7898ff; }
+.vote-options input { accent-color: #829bff; width: 17px; height: 17px; }
+#pollQuestionDisplay { font-size: 21px; line-height: 1.35; margin: 0; }
+.empty { color: #9eacc7; padding: 20px 0; }
+.chart-panel canvas { max-height: 280px; }
+.total { margin-top: 12px; color: #aab8d4; font-size: 13px; }
+.panel-heading { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.panel-heading h2 { margin: 0; }
+.user-votes { margin-top: 16px; max-height: 220px; overflow: auto; color: #cbd6ec; font-size: 14px; }
+.user-votes p { padding: 9px 10px; background: #101b31; border-radius: 8px; margin: 7px 0; }
+footer { text-align: center; color: #7787a7; font-size: 12px; margin: 24px 0 4px; }
+[hidden] { display: none !important; }
+
+@media (max-width: 760px) {
+  .layout { grid-template-columns: 1fr; }
+  .page { padding: 28px 0; }
+  .name-card { align-items: stretch; flex-direction: column; }
+  .name-card input { max-width: none; }
+  .actions .button { width: 100%; }
+}
